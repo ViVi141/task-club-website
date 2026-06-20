@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TASK俱乐部{% endblock %} | TASK 军事模拟俱乐部</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{% url 'home:index' %}">
+                <i class="fas fa-shield-halig me-2"></i>TASK 俱乐部
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'home:index' %}">首页</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">关于</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'home:about' %}">俱乐部介绍</a></li>
+                            <li><a class="dropdown-item" href="{% url 'home:rules' %}">规章制度</a></li>
+                            <li><a class="dropdown-item" href="{% url 'members:ranks' %}">军衔体系</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'members:list' %}">成员花名册</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'members:squads' %}">作战分队</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'members:activities' %}">活动战报</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'forum:index' %}">论坛</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'home:recruitment' %}">加入我们</a></li>
+                </ul>
+                <ul class="navbar-nav">
+                    {% if user.is_authenticated %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                <i class="fas fa-user me-1"></i>{{ user.username }}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                {% if user.is_staff %}
+                                    <li><a class="dropdown-item" href="{% url 'admin:index' %}"><i class="fas fa-cog me-1"></i>管理后台</a></li>
+                                {% endif %}
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{% url 'logout' %}">退出登录</a></li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'login' %}"><i class="fas fa-sign-in-alt me-1"></i>登录</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    {% if messages %}
+        <div class="container mt-3">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main class="flex-shrink-0">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer mt-auto py-4 bg-dark text-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-shield-halig me-2"></i>TASK 军事模拟俱乐部</h5>
+                    <p class="text-muted small">Arma3 武装突袭3 · 军事模拟 · 战术合作</p>
+                </div>
+                <div class="col-md-3">
+                    <h6>快速链接</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="{% url 'home:rules' %}" class="text-muted text-decoration-none">规章制度</a></li>
+                        <li><a href="{% url 'home:recruitment' %}" class="text-muted text-decoration-none">加入我们</a></li>
+                        <li><a href="{% url 'forum:index' %}" class="text-muted text-decoration-none">论坛</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6>联系方式</h6>
+                    <ul class="list-unstyled small text-muted">
+                        <li><i class="fab fa-qq me-1"></i>QQ群: #########</li>
+                        <li><i class="fab fa-teamspeak me-1"></i>TeamSpeak: ts.task-club.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <p class="text-center text-muted small mb-0">
+                &copy; {% now "Y" %} TASK 军事模拟俱乐部
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

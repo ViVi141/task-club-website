@@ -1,0 +1,9 @@
+﻿Django>=4.2,<5.1
+django-machina>=1.1,<2.0
+Pillow
+psycopg2-binary
+gunicorn
+django-crispy-forms
+crispy-bootstrap5
+whiteNoise
+python-decouple

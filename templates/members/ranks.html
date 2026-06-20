@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}军衔体系{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4"><i class="fas fa-chevrons-up me-2"></i>军衔体系</h2>
+    <div class="row">
+        {% for rank in ranks %}
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h3>{{ rank.abbreviation }}</h3>
+                        <h5>{{ rank.name }}</h5>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p class="text-muted">暂无军衔数据</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

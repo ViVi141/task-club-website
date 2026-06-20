@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ activity.title }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <a href="{% url 'members:activities' %}" class="btn btn-sm btn-outline-secondary mb-3">&larr; 返回</a>
+    <h2>{{ activity.title }}</h2>
+    <p class="text-muted">{{ activity.date }} · {{ activity.mission_type|default:"常规任务" }}</p>
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5>战报详情</h5>
+            <p>{{ activity.description|linebreaks }}</p>
+            {% if activity.aar %}
+                <h5 class="mt-4">行动报告 (AAR)</h5>
+                <div class="p-3 bg-light rounded">{{ activity.aar|linebreaks }}</div>
+            {% endif %}
+        </div>
+    </div>
+    {% if activity.participants.all %}
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>参与成员 ({{ activity.participants.count }})</h5>
+                {% for member in activity.participants.all %}
+                    <a href="{% url 'members:detail' member.pk %}" class="badge bg-secondary text-decoration-none me-1">{{ member.game_id }}</a>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

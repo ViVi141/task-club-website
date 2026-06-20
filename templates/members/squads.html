@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}作战分队{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4"><i class="fas fa-sitemap me-2"></i>作战分队</h2>
+    <div class="row">
+        {% for squad in squads %}
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-dark text-light">
+                        <h5 class="mb-0">{{ squad.callsign }} {{ squad.name }}</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>{{ squad.description|default:"暂无介绍" }}</p>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p class="text-muted">暂无分队数据</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
