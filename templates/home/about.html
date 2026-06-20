@@ -1,37 +1,57 @@
 {% extends "base.html" %}
 {% block title %}俱乐部介绍{% endblock %}
 {% block content %}
-<div class="container py-4">
-    <h2 class="mb-4"><i class="fas fa-info-circle me-2"></i>关于我们</h2>
-    <div class="row">
-        <div class="col-lg-8">
-            <div class="card shadow-sm mb-4">
-                <div class="card-body">
-                    <h5>俱乐部简介</h5>
-                    <p>TASK 军事模拟俱乐部成立于XXXX年，是一个以《武装突袭3》(Arma3) 为核心的军事模拟游戏社区。</p>
-                    <p>我们致力于提供真实、严谨、有趣的军事模拟体验，通过战术配合与团队协作，让每一位成员感受到军事模拟的魅力。</p>
-                    <h5 class="mt-4">我们的理念</h5>
-                    <ul>
-                        <li><strong>战术严谨</strong> — 遵循真实战术规范，从班组到排级作战</li>
-                        <li><strong>纪律为先</strong> — 有完善的军衔体系和规章制度</li>
-                        <li><strong>新人友好</strong> — 完善的训练体系，零基础也能上手</li>
-                        <li><strong>快乐游戏</strong> — 严肃但不死板，快乐是第一生产力</li>
-                    </ul>
-                </div>
-            </div>
+<section class="page-section">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'home:index' %}">首页</a>
+            <span>关于我们</span>
         </div>
-        <div class="col-lg-4">
-            <div class="card shadow-sm mb-4">
-                <div class="card-body">
-                    <h5>快速信息</h5>
-                    <ul class="list-unstyled">
-                        <li class="mb-2"><i class="fas fa-gamepad me-2 text-primary"></i>Arma 3</li>
-                        <li class="mb-2"><i class="fas fa-users me-2 text-success"></i>现役: 待统计</li>
-                        <li class="mb-2"><i class="fas fa-calendar me-2 text-warning"></i>活动时间: 每周六晚</li>
-                    </ul>
-                </div>
+        <h2 class="mb-2"><i class="fas fa-info-circle" style="color:var(--color-primary);"></i> 关于我们</h2>
+        <div class="grid grid-2">
+            <div>
+                <div class="card"><div class="card-body">
+                    <h3>俱乐部简介</h3>
+                    <p style="margin-top:var(--space-md);line-height:1.8;">
+                    TASK 军事模拟俱乐部是一个以《武装突袭3》(Arma3) 为核心的军事模拟游戏社区。
+                    我们致力于提供真实、严谨、有趣的军事模拟体验。
+                    </p>
+                    <h3 class="mt-2">我们的理念</h3>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md);margin-top:var(--space-md);">
+                        <div class="card" style="border:none;background:var(--color-surface-alt);"><div class="card-body">
+                            <div style="font-size:1.5rem;color:var(--color-primary);">🎯</div>
+                            <strong>战术严谨</strong>
+                            <p style="font-size:0.85rem;color:var(--color-text-soft);margin-top:var(--space-xs);">真实战术规范</p>
+                        </div></div>
+                        <div class="card" style="border:none;background:var(--color-surface-alt);"><div class="card-body">
+                            <div style="font-size:1.5rem;color:var(--color-primary);">⚖️</div>
+                            <strong>纪律为先</strong>
+                            <p style="font-size:0.85rem;color:var(--color-text-soft);margin-top:var(--space-xs);">完善军衔体系</p>
+                        </div></div>
+                        <div class="card" style="border:none;background:var(--color-surface-alt);"><div class="card-body">
+                            <div style="font-size:1.5rem;color:var(--color-primary);">🤝</div>
+                            <strong>新人友好</strong>
+                            <p style="font-size:0.85rem;color:var(--color-text-soft);margin-top:var(--space-xs);">完整训练体系</p>
+                        </div></div>
+                        <div class="card" style="border:none;background:var(--color-surface-alt);"><div class="card-body">
+                            <div style="font-size:1.5rem;color:var(--color-primary);">🎮</div>
+                            <strong>快乐游戏</strong>
+                            <p style="font-size:0.85rem;color:var(--color-text-soft);margin-top:var(--space-xs);">严肃不呆板</p>
+                        </div></div>
+                    </div>
+                </div></div>
+            </div>
+            <div>
+                <div class="card"><div class="card-body">
+                    <h3>快速信息</h3>
+                    <div style="margin-top:var(--space-md);display:flex;flex-direction:column;gap:var(--space-md);">
+                        <div class="info-row"><span class="info-label"><i class="fas fa-gamepad" style="color:var(--color-primary);"></i> 游戏</span><span class="info-value">Arma 3</span></div>
+                        <div class="info-row"><span class="info-label"><i class="fas fa-users" style="color:var(--color-primary);"></i> 现役</span><span class="info-value">待统计</span></div>
+                        <div class="info-row"><span class="info-label"><i class="fas fa-calendar" style="color:var(--color-primary);"></i> 活动</span><span class="info-value">每周六晚</span></div>
+                    </div>
+                </div></div>
             </div>
         </div>
     </div>
-</div>
+</section>
 {% endblock %}

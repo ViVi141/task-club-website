@@ -1,38 +1,41 @@
 {% extends "base.html" %}
-{% block title %}{{ member.game_id }}{% endblock %}
+{% block title %}成员档案{% endblock %}
 {% block content %}
-<div class="container py-4">
-    <div class="row">
-        <div class="col-md-4">
-            <div class="card shadow-sm mb-4">
-                <div class="card-body text-center">
-                    <div class="display-3 mb-2">{{ member.rank.abbreviation|default:"-" }}</div>
-                    <h4>{{ member.game_id }}</h4>
-                    <p class="text-muted">{{ member.nickname }}</p>
-                    <span class="badge bg-{{ member.status|yesno:'success,secondary' }}">{{ member.get_status_display }}</span>
-                    <hr>
-                    <div class="text-start small">
-                        <p><i class="fas fa-tag me-2"></i>兵种: {{ member.role.name|default:"未分配" }}</p>
-                        <p><i class="fas fa-flag me-2"></i>分队: {{ member.squad.callsign|default:"未分配" }}</p>
-                        <p><i class="fas fa-calendar-plus me-2"></i>入伍: {{ member.join_date|default:"未知" }}</p>
-                        <p><i class="fas fa-clock me-2"></i>总时长: {{ member.total_hours }}h</p>
-                        <p><i class="fas fa-chart-line me-2"></i>出勤率: {{ member.attendance_rate }}%</p>
-                    </div>
-                </div>
-            </div>
+<section class="page-section">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'home:index' %}">首页</a>
+            <a href="{% url 'members:list' %}">成员</a>
+            <span>{{ member.game_id }}</span>
         </div>
-        <div class="col-md-8">
-            <div class="card shadow-sm">
-                <div class="card-body">
-                    <h5>个人简介</h5>
-                    <p>{{ member.bio|default:"暂无简介" }}</p>
+        <div class="detail-grid">
+            <div class="detail-sidebar">
+                <div class="card"><div class="card-body text-center">
+                    <div style="font-size:0.9rem;font-weight:700;color:var(--color-primary);text-transform:uppercase;letter-spacing:0.1em;">{{ member.rank.abbreviation|default:"-" }}</div>
+                    <div style="font-size:1.5rem;font-weight:700;margin-top:var(--space-sm);">{{ member.game_id }}</div>
+                    <div style="font-size:0.9rem;color:var(--color-text-soft);">{{ member.nickname }}</div>
+                    <hr style="border-color:var(--color-border);margin:var(--space-md) 0;">
+                    <div style="display:flex;flex-direction:column;gap:var(--space-sm);text-align:left;font-size:0.9rem;">
+                        <div class="info-row"><span class="info-label">兵种</span><span class="info-value">{{ member.role.name|default:"未分配" }}</span></div>
+                        <div class="info-row"><span class="info-label">分队</span><span class="info-value">{{ member.squad.callsign|default:"未分配" }}</span></div>
+                        <div class="info-row"><span class="info-label">入伍</span><span class="info-value">{{ member.join_date|default:"未知" }}</span></div>
+                        <div class="info-row"><span class="info-label">时长</span><span class="info-value">{{ member.total_hours }}h</span></div>
+                        <div class="info-row"><span class="info-label">出勤率</span><span class="info-value">{{ member.attendance_rate }}%</span></div>
+                        <div class="info-row"><span class="info-label">状态</span><span class="info-value">{{ member.get_status_display }}</span></div>
+                    </div>
+                </div></div>
+            </div>
+            <div>
+                <div class="card"><div class="card-body">
+                    <h3>个人简介</h3>
+                    <p style="margin-top:var(--space-md);line-height:1.8;color:var(--color-text-soft);">{{ member.bio|default:"暂无简介" }}</p>
                     {% if member.awards %}
-                        <h5 class="mt-4">获得的勋章</h5>
-                        <pre class="small">{{ member.awards }}</pre>
+                    <h3 class="mt-2">获得勋章</h3>
+                    <pre style="margin-top:var(--space-sm);">{{ member.awards }}</pre>
                     {% endif %}
-                </div>
+                </div></div>
             </div>
         </div>
     </div>
-</div>
+</section>
 {% endblock %}

@@ -1,44 +1,42 @@
 {% extends "base.html" %}
 {% block title %}加入我们{% endblock %}
 {% block content %}
-<div class="container py-4">
-    <h2 class="mb-4"><i class="fas fa-handshake me-2"></i>加入我们</h2>
-    <div class="row">
-        <div class="col-lg-8">
-            <div class="card shadow-sm mb-4">
-                <div class="card-body">
-                    <h5>招募要求</h5>
-                    <ul>
-                        <li>拥有正版《武装突袭3》(Arma3)</li>
-                        <li>能够使用中文交流，有麦克风</li>
-                        <li>年满16周岁</li>
-                        <li>每周至少能参加一次集体活动</li>
-                        <li>遵守俱乐部规章制度，服从指挥体系</li>
+<section class="page-section">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'home:index' %}">首页</a>
+            <span>加入我们</span>
+        </div>
+        <h2 class="mb-2"><i class="fas fa-handshake" style="color:var(--color-primary);"></i> 加入我们</h2>
+        <div class="grid grid-2">
+            <div>
+                <div class="card"><div class="card-body">
+                    <h3>招募要求</h3>
+                    <ul style="margin-top:var(--space-md);display:flex;flex-direction:column;gap:var(--space-sm);">
+                        <li style="display:flex;gap:var(--space-sm);"><span style="color:var(--color-primary);">✓</span> 拥有正版 Arma3</li>
+                        <li style="display:flex;gap:var(--space-sm);"><span style="color:var(--color-primary);">✓</span> 中文交流，有麦克风</li>
+                        <li style="display:flex;gap:var(--space-sm);"><span style="color:var(--color-primary);">✓</span> 年满16周岁</li>
+                        <li style="display:flex;gap:var(--space-sm);"><span style="color:var(--color-primary);">✓</span> 每周至少参加一次集体活动</li>
+                        <li style="display:flex;gap:var(--space-sm);"><span style="color:var(--color-primary);">✓</span> 遵守规章制度</li>
                     </ul>
-                    <h5 class="mt-4">加入流程</h5>
-                    <ol>
-                        <li>加入我们的QQ群: #########</li>
+                    <h3 class="mt-2">加入流程</h3>
+                    <ol style="margin-top:var(--space-md);display:flex;flex-direction:column;gap:var(--space-sm);padding-left:var(--space-lg);">
+                        <li>加入我们的 QQ群</li>
                         <li>填写入伍申请表</li>
                         <li>完成新兵训练课程</li>
                         <li>通过考核后正式入伍</li>
                     </ol>
-                    <div class="alert alert-info mt-4">
-                        <i class="fas fa-info-circle me-2"></i>目前招募正在进行中，欢迎所有热爱军事模拟的朋友！
-                    </div>
-                </div>
+                </div></div>
             </div>
-        </div>
-        <div class="col-lg-4">
-            <div class="card shadow-sm">
-                <div class="card-body text-center">
-                    <i class="fas fa-qq fa-3x text-primary mb-3"></i>
-                    <h5>加入QQ群</h5>
-                    <p class="text-muted">扫描下方二维码或搜索群号</p>
-                    <h3 class="text-primary">#########</h3>
-                    <a href="#" class="btn btn-primary mt-3"><i class="fab fa-qq me-2"></i>立即加群</a>
-                </div>
+            <div>
+                <div class="card"><div class="card-body text-center" style="padding:var(--space-xl);">
+                    <div style="font-size:4rem;color:var(--color-primary);margin-bottom:var(--space-md);"><i class="fab fa-qq"></i></div>
+                    <h3>加入QQ群</h3>
+                    <div style="font-size:2rem;font-weight:800;color:var(--color-primary);margin:var(--space-md) 0;">########</div>
+                    <a href="#" class="btn btn-primary" style="gap:0.5rem;"><i class="fab fa-qq"></i> 立即加群</a>
+                </div></div>
             </div>
         </div>
     </div>
-</div>
+</section>
 {% endblock %}

@@ -5,61 +5,90 @@
 
 {% block content %}
 <!-- Hero -->
-<section class="bg-dark text-light text-center py-5" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1920') center/cover;">
-    <div class="container py-5">
-        <h1 class="display-4 fw-bold"><i class="fas fa-shield-halig me-3"></i>TASK 军事模拟俱乐部</h1>
-        <p class="lead mb-4">战术 · 纪律 ·  camaraderie</p>
-        <div class="d-flex justify-content-center gap-3">
-            <a href="{% url 'home:about' %}" class="btn btn-outline-light btn-lg">了解我们</a>
-            <a href="{% url 'home:recruitment' %}" class="btn btn-danger btn-lg">加入队伍</a>
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-badge"><i class="fas fa-shield-halig"></i> 正在招募</span>
+        <h1>TASK 军事模拟俱乐部</h1>
+        <p>战术 · 纪律 · 团队 — 在 Arma3 的世界里，我们追求最真实的军事模拟体验</p>
+        <div class="btn-group">
+            <a href="{% url 'home:about' %}" class="btn btn-outline">了解我们</a>
+            <a href="{% url 'home:recruitment' %}" class="btn btn-danger"><i class="fas fa-plus-circle"></i> 加入队伍</a>
         </div>
     </div>
 </section>
 
-<section class="py-4 bg-light">
+<!-- Stats -->
+<section class="page-section" style="background: var(--color-surface-alt);">
     <div class="container">
-        <div class="row text-center g-3">
-            <div class="col-md-3 col-6">
-                <div class="card border-0 shadow-sm h-100"><div class="card-body"><h3 class="text-primary fw-bold">{{ member_count }}</h3><small class="text-muted">现役成员</small></div></div>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">{{ member_count }}</div>
+                <div class="stat-label">现役成员</div>
             </div>
-            <div class="col-md-3 col-6">
-                <div class="card border-0 shadow-sm h-100"><div class="card-body"><h3 class="text-success fw-bold">{{ recent_activities|length }}</h3><small class="text-muted">近期活动</small></div></div>
+            <div class="stat-card">
+                <div class="stat-number">{{ recent_activities|length }}</div>
+                <div class="stat-label">近期活动</div>
             </div>
-            <div class="col-md-3 col-6">
-                <div class="card border-0 shadow-sm h-100"><div class="card-body"><h3 class="text-warning fw-bold">4</h3><small class="text-muted">作战分队</small></div></div>
+            <div class="stat-card">
+                <div class="stat-number">4</div>
+                <div class="stat-label">作战分队</div>
             </div>
-            <div class="col-md-3 col-6">
-                <div class="card border-0 shadow-sm h-100"><div class="card-body"><h3 class="text-danger fw-bold">∞</h3><small class="text-muted">TASK正在进行</small></div></div>
+            <div class="stat-card">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">TASK进行中</div>
             </div>
         </div>
     </div>
 </section>
 
-<section class="py-5">
+<!-- Recent Activities -->
+<section class="page-section">
     <div class="container">
-        <h2 class="mb-4"><i class="fas fa-calendar-alt me-2"></i>近期活动</h2>
+        <h2 class="mb-2"><i class="fas fa-calendar-alt" style="color:var(--color-primary);"></i> 近期活动</h2>
         {% if recent_activities %}
-            <div class="list-group">
-                {% for activity in recent_activities %}
-                    <a href="{% url 'members:activity_detail' activity.pk %}" class="list-group-item list-group-item-action">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div><h6 class="mb-1">{{ activity.title }}</h6><small class="text-muted">{{ activity.date }} · {{ activity.mission_type|default:"常规任务" }}</small></div>
-                            <span class="badge bg-primary rounded-pill">{{ activity.participants.count }}人参与</span>
-                        </div>
-                    </a>
-                {% endfor %}
-            </div>
-        {% else %}<p class="text-muted">暂无活动记录</p>{% endif %}
+        <div class="activity-list">
+            {% for activity in recent_activities %}
+            <a href="{% url 'members:activity_detail' activity.pk %}" class="activity-item">
+                <div>
+                    <div class="activity-title">{{ activity.title }}</div>
+                    <div class="activity-meta">{{ activity.date }} · {{ activity.mission_type|default:"常规任务" }}</div>
+                </div>
+                <span class="activity-count">{{ activity.participants.count }}人</span>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-muted">暂无活动记录</p>
+        {% endif %}
     </div>
 </section>
 
-<section class="py-5 bg-light">
+<!-- Quick Links -->
+<section class="page-section" style="background: var(--color-surface-alt);">
     <div class="container">
-        <h2 class="mb-4 text-center"><i class="fas fa-compass me-2"></i>快速入口</h2>
-        <div class="row g-4">
-            <div class="col-md-4"><a href="{% url 'members:list' %}" class="text-decoration-none"><div class="card h-100 border-0 shadow-sm text-center"><div class="card-body py-4"><i class="fas fa-users fa-3x text-primary mb-3"></i><h5>成员花名册</h5><p class="text-muted small">查看全体成员信息</p></div></div></a></div>
-            <div class="col-md-4"><a href="{% url 'forum:index' %}" class="text-decoration-none"><div class="card h-100 border-0 shadow-sm text-center"><div class="card-body py-4"><i class="fas fa-comments fa-3x text-success mb-3"></i><h5>俱乐部论坛</h5><p class="text-muted small">讨论战术、分享经验</p></div></div></a></div>
-            <div class="col-md-4"><a href="{% url 'members:activities' %}" class="text-decoration-none"><div class="card h-100 border-0 shadow-sm text-center"><div class="card-body py-4"><i class="fas fa-scroll fa-3x text-warning mb-3"></i><h5>活动战报</h5><p class="text-muted small">回顾每一次作战</p></div></div></a></div>
+        <h2 class="mb-2 text-center"><i class="fas fa-compass" style="color:var(--color-primary);"></i> 快速入口</h2>
+        <div class="grid grid-3 mt-1">
+            <a href="{% url 'members:list' %}" style="text-decoration:none;color:inherit;">
+                <div class="card entry-card">
+                    <div class="entry-icon"><i class="fas fa-users" style="color:var(--color-primary);"></i></div>
+                    <h3>成员花名册</h3>
+                    <p>查看全体成员信息</p>
+                </div>
+            </a>
+            <a href="{% url 'forum:index' %}" style="text-decoration:none;color:inherit;">
+                <div class="card entry-card">
+                    <div class="entry-icon"><i class="fas fa-comments" style="color:var(--color-accent);"></i></div>
+                    <h3>俱乐部论坛</h3>
+                    <p>讨论战术、分享经验</p>
+                </div>
+            </a>
+            <a href="{% url 'members:activities' %}" style="text-decoration:none;color:inherit;">
+                <div class="card entry-card">
+                    <div class="entry-icon"><i class="fas fa-scroll" style="color:var(--color-accent);"></i></div>
+                    <h3>活动战报</h3>
+                    <p>回顾每一次作战</p>
+                </div>
+            </a>
         </div>
     </div>
 </section>

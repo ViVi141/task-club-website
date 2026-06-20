@@ -1,21 +1,27 @@
 {% extends "base.html" %}
-{% load crispy_forms_tags %}
 {% block title %}登录{% endblock %}
 {% block content %}
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-5">
-            <div class="card shadow">
-                <div class="card-body p-4">
-                    <h4 class="text-center mb-4"><i class="fas fa-sign-in-alt me-2"></i>登录</h4>
-                    <form method="post">
-                        {% csrf_token %}
-                        {{ form|crispy }}
-                        <button type="submit" class="btn btn-primary w-100 mt-3">登录</button>
-                    </form>
-                </div>
+<section class="page-section">
+    <div class="container">
+        <div class="card form-card">
+            <div class="card-body">
+                <h2 class="text-center mb-2"><i class="fas fa-sign-in-alt" style="color:var(--color-primary);"></i> 登录</h2>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="id_username">用户名</label>
+                        <input type="text" name="username" id="id_username" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="id_password">密码</label>
+                        <input type="password" name="password" id="id_password" required autocomplete="current-password">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">登录</button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
-</div>
+</section>
 {% endblock %}
